@@ -1,3 +1,18 @@
+# ============================================================================
+# REFERENCE / ARCHIVE — NOT A WORKING ZSH THEME
+# ============================================================================
+#
+# This file is the original Dracula-fork zsh theme that `gh-pr-status` was
+# extracted from. It is kept in this repo for historical reference only:
+# reviewers can diff it against `gh-pr-status.plugin.zsh` to see exactly what
+# was lifted out and what was left behind.
+#
+# DO NOT source this file. It has been renamed with a `.txt` suffix so
+# oh-my-zsh will not pick it up as a theme. Use `gh-pr-status.plugin.zsh`
+# and `gh-pr-status.zsh-theme` in the repo root instead.
+#
+# ============================================================================
+
 # -*- mode: sh; -*-
 # vim: set ft=sh :
 # Dracula Theme v1.2.5
