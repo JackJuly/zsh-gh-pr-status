@@ -110,7 +110,7 @@ PROMPT='%F{blue}%c%f$GHPR_GIT_STATUS$GHPR_PR_STATUS ❯ '
 | `GHPR_ICON_DRAFT` | <img src="https://raw.githubusercontent.com/primer/octicons/main/icons/git-pull-request-draft-16.svg" height="14"> Nerd Font 字形 | 草稿图标 |
 | `GHPR_ICON_MERGED` | <img src="https://raw.githubusercontent.com/primer/octicons/main/icons/git-merge-16.svg" height="14"> Nerd Font 字形 | 已合并图标 |
 | `GHPR_ICON_CLOSED` | <img src="https://raw.githubusercontent.com/primer/octicons/main/icons/git-pull-request-closed-16.svg" height="14"> Nerd Font 字形 | 已关闭图标 |
-| `GHPR_ICON_APPROVED` | <img src="https://raw.githubusercontent.com/primer/octicons/main/icons/check-circle-16.svg" height="14"> Nerd Font 字形 | 已批准图标 |
+| `GHPR_ICON_APPROVED` | <img src="https://raw.githubusercontent.com/primer/octicons/main/icons/git-pull-request-16.svg" height="14"> Nerd Font 字形 | 已批准图标 |
 | `GHPR_COLOR_*` | 见源码 | 对应状态的颜色（zsh 颜色转义） |
 
 示例：禁用 PR 段、改用纯文本图标：
@@ -134,7 +134,3 @@ GHPR_ICON_MERGED="MERGED"
 
 **提示符刷新延迟？**
 - 这是异步加载的预期行为：首屏先显示无 git/PR 的版本，worker 完成后自动 `reset-prompt`
-
-## 许可
-
-MIT。提示符实现最初派生自 [dracula-theme](https://github.com/dracula/dracula-theme)（Zeno Rocha, MIT），已剥离主题外壳并新增 PR 状态支持。

@@ -110,7 +110,7 @@ All variables must be set **before** the plugin is sourced (i.e. early in `.zshr
 | `GHPR_ICON_DRAFT` | <img src="https://raw.githubusercontent.com/primer/octicons/main/icons/git-pull-request-draft-16.svg" height="14"> Nerd Font glyph | Icon for draft PRs |
 | `GHPR_ICON_MERGED` | <img src="https://raw.githubusercontent.com/primer/octicons/main/icons/git-merge-16.svg" height="14"> Nerd Font glyph | Icon for merged PRs |
 | `GHPR_ICON_CLOSED` | <img src="https://raw.githubusercontent.com/primer/octicons/main/icons/git-pull-request-closed-16.svg" height="14"> Nerd Font glyph | Icon for closed PRs |
-| `GHPR_ICON_APPROVED` | <img src="https://raw.githubusercontent.com/primer/octicons/main/icons/check-circle-16.svg" height="14"> Nerd Font glyph | Icon for approved PRs |
+| `GHPR_ICON_APPROVED` | <img src="https://raw.githubusercontent.com/primer/octicons/main/icons/git-pull-request-16.svg" height="14"> Nerd Font glyph | Icon for approved PRs |
 | `GHPR_COLOR_*` | see source | Zsh color escapes for each state |
 
 Example — disable the PR segment and use plain-text icons:
@@ -134,7 +134,3 @@ GHPR_ICON_MERGED="MERGED"
 
 **The prompt refresh feels delayed.**
 - Expected: the first paint shows the prompt without git/PR info, then the worker finishes and triggers `reset-prompt`
-
-## License
-
-MIT. The prompt implementation was originally derived from [dracula-theme](https://github.com/dracula/dracula-theme) (Zeno Rocha, MIT). This project strips the theme shell and adds PR status support.
