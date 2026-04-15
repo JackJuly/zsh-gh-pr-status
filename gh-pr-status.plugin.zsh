@@ -29,8 +29,8 @@ async_init
 # git segment tokens (branch icon U+EA68 needs a Nerd Font)
 : ${GHPR_GIT_PREFIX:=$'%F{cyan}%B\uea68 ('} # nf-cod_source-control
 : ${GHPR_GIT_SUFFIX:="%f%b"}
-: ${GHPR_GIT_CLEAN:=") %F{green}✔ "}
-: ${GHPR_GIT_DIRTY:=") %F{red}✗ "}
+: ${GHPR_GIT_CLEAN:=" %F{green}✔ "}
+: ${GHPR_GIT_DIRTY:=" %F{red}✗ "}
 
 # PR segment tokens (icons need a Nerd Font)
 : ${GHPR_PR_SEP:="%F{cyan}- "}
@@ -79,11 +79,11 @@ _ghpr_git_job() {
     branch=${ref#refs/heads/}
     [[ -z $branch ]] && return
 
-    echo -n "${GHPR_GIT_PREFIX}${branch}"
+    echo -n "${GHPR_GIT_PREFIX}${branch})"
 
-    local status
-    status="$(LC_ALL=en_US.utf8 =git $lockflag status 2>&1)"
-    if [[ "$status" =~ 'new file:|deleted:|modified:|renamed:|Untracked files:' ]]; then
+    local git_status
+    git_status="$(LC_ALL=en_US.utf8 =git $lockflag status 2>&1)"
+    if [[ "$git_status" =~ 'new file:|deleted:|modified:|renamed:|Untracked files:' ]]; then
         echo -n "$GHPR_GIT_DIRTY"
     else
         echo -n "$GHPR_GIT_CLEAN"

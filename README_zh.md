@@ -58,22 +58,23 @@ PR 段会根据 PR 状态自动着色（开启 / 草稿 / 已合并 / 已关闭 
 
 ```sh
 git clone https://github.com/JackJuly/zsh-gh-pr-status \
-    $ZSH_CUSTOM/plugins/gh-pr-status
+    ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/gh-pr-status
 
-# 需要先装 zsh-async：
+# 需要先装 zsh-async（注意：目录必须叫 "async" 而非 "zsh-async"，
+# 因为 oh-my-zsh 按目录名匹配 <name>.plugin.zsh 文件）：
 git clone https://github.com/mafredri/zsh-async \
-    $ZSH_CUSTOM/plugins/zsh-async
+    ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/async
 ```
 
 在 `~/.zshrc` 中：
 
 ```sh
-plugins=(... zsh-async gh-pr-status)
+plugins=(... async gh-pr-status)
 # 可选：使用自带 demo 主题
 ZSH_THEME="gh-pr-status"
 ```
 
-> 或者把 `async.zsh` 放到本插件的 `lib/async.zsh` 下，就不必单独装 zsh-async。
+> **另一种方式：** 本插件已在 `lib/async.zsh` 中内置了 [`mafredri/zsh-async`](https://github.com/mafredri/zsh-async)。如果你不想单独安装，跳过上面第二个 `git clone`，并从 `plugins` 列表中去掉 `async` 即可 —— 插件会自动检测并加载内置副本。
 
 ### 手动 / 其他框架（zinit、antidote 等）
 
@@ -104,8 +105,8 @@ PROMPT='%F{blue}%c%f$GHPR_GIT_STATUS$GHPR_PR_STATUS ❯ '
 | `GHPR_HYPERLINK` | `1` | PR 编号是否包成可点击超链接 |
 | `GHPR_GIT_PREFIX` | `"%F{cyan}%B ("` | git 段前缀 |
 | `GHPR_GIT_SUFFIX` | `"%f%b"` | git 段后缀 |
-| `GHPR_GIT_CLEAN` | `") %F{green}✔ "` | 工作区干净时的标记 |
-| `GHPR_GIT_DIRTY` | `") %F{red}✗ "` | 工作区有修改时的标记 |
+| `GHPR_GIT_CLEAN` | `" %F{green}✔ "` | 工作区干净时的标记 |
+| `GHPR_GIT_DIRTY` | `" %F{red}✗ "` | 工作区有修改时的标记 |
 | `GHPR_ICON_OPEN` | <img src="https://raw.githubusercontent.com/primer/octicons/main/icons/git-pull-request-16.svg" height="14"> Nerd Font 字形 | 开启状态图标 |
 | `GHPR_ICON_DRAFT` | <img src="https://raw.githubusercontent.com/primer/octicons/main/icons/git-pull-request-draft-16.svg" height="14"> Nerd Font 字形 | 草稿图标 |
 | `GHPR_ICON_MERGED` | <img src="https://raw.githubusercontent.com/primer/octicons/main/icons/git-merge-16.svg" height="14"> Nerd Font 字形 | 已合并图标 |

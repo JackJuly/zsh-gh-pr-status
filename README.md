@@ -58,28 +58,28 @@ Restart the terminal after changing the font.
 
 ```sh
 git clone https://github.com/JackJuly/zsh-gh-pr-status \
-    $ZSH_CUSTOM/plugins/gh-pr-status
+    ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/gh-pr-status
 
-# zsh-async is required:
+# zsh-async is required (note: directory must be named "async", not "zsh-async",
+# because oh-my-zsh matches plugin directory name to <name>.plugin.zsh):
 git clone https://github.com/mafredri/zsh-async \
-    $ZSH_CUSTOM/plugins/zsh-async
+    ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/async
 ```
 
 Then in `~/.zshrc`:
 
 ```sh
-plugins=(... zsh-async gh-pr-status)
+plugins=(... async gh-pr-status)
 # Optional: use the bundled demo theme
 ZSH_THEME="gh-pr-status"
 ```
 
-> Alternatively, drop `async.zsh` into this plugin's `lib/async.zsh` and skip the zsh-async install.
+> **Alternative:** [`mafredri/zsh-async`](https://github.com/mafredri/zsh-async) is also bundled in this plugin's `lib/async.zsh`. If you prefer not to install it separately, just skip the second `git clone` above and remove `async` from the `plugins` list — the plugin will auto-detect and load the bundled copy.
 
 ### Manual / other frameworks (zinit, antidote, ...)
 
 ```sh
 # zinit
-zinit light mafredri/zsh-async
 zinit light JackJuly/zsh-gh-pr-status
 ```
 
@@ -104,8 +104,8 @@ All variables must be set **before** the plugin is sourced (i.e. early in `.zshr
 | `GHPR_HYPERLINK` | `1` | Wrap PR number in an OSC 8 hyperlink |
 | `GHPR_GIT_PREFIX` | `"%F{cyan}%B ("` | Prefix for the git segment |
 | `GHPR_GIT_SUFFIX` | `"%f%b"` | Suffix for the git segment |
-| `GHPR_GIT_CLEAN` | `") %F{green}✔ "` | Marker for a clean working tree |
-| `GHPR_GIT_DIRTY` | `") %F{red}✗ "` | Marker for a dirty working tree |
+| `GHPR_GIT_CLEAN` | `" %F{green}✔ "` | Marker for a clean working tree |
+| `GHPR_GIT_DIRTY` | `" %F{red}✗ "` | Marker for a dirty working tree |
 | `GHPR_ICON_OPEN` | <img src="https://raw.githubusercontent.com/primer/octicons/main/icons/git-pull-request-16.svg" height="14"> Nerd Font glyph | Icon for open PRs |
 | `GHPR_ICON_DRAFT` | <img src="https://raw.githubusercontent.com/primer/octicons/main/icons/git-pull-request-draft-16.svg" height="14"> Nerd Font glyph | Icon for draft PRs |
 | `GHPR_ICON_MERGED` | <img src="https://raw.githubusercontent.com/primer/octicons/main/icons/git-merge-16.svg" height="14"> Nerd Font glyph | Icon for merged PRs |
